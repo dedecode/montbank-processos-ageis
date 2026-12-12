@@ -1,0 +1,64 @@
+services:
+
+  rabbitmq:
+    image: 'rabbitmq:3-management'
+    container_name: rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    expose:
+      - '5672'
+    ports:
+      - '15672:15672'
+    networks:
+      - backend-network
+
+  postgres:
+    image: 'postgres:15-alpine'
+    container_name: postgres
+    environment:
+      - POSTGRES_DB=montbank
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=montpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    expose:
+      - '5432'
+    networks:
+      - backend-network
+
+  user:
+    build: ./ms-user
+    container_name: user
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/montbank
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: montpass
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+    expose:
+      - '8082'
+    networks:
+      - backend-network
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    depends_on:
+      - user
+    ports:
+      - '8080:8080'
+    networks:
+      - backend-network
+
+volumes:
+  postgres_data:
+
+networks:
+  backend-network:
+    driver: bridge
