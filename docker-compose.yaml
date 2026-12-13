@@ -46,6 +46,22 @@ services:
     networks:
       - backend-network
 
+  email:
+    build: ./ms-email
+    container_name: email
+    depends_on:
+      - rabbitmq
+      - user
+    environment:
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+    expose:
+      - '8085'
+    networks:
+      - backend-network
+
   frontend:
     build: ./frontend
     container_name: frontend
