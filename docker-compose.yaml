@@ -76,11 +76,22 @@ services:
     networks:
       - backend-network
 
+  gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    depends_on:
+      - user
+      - cards
+    ports:
+      - '8081:8081'
+    networks:
+      - backend-network
+
   frontend:
     build: ./frontend
     container_name: frontend
     depends_on:
-      - user
+      - gateway
     ports:
       - '8080:8080'
     networks:
