@@ -46,6 +46,20 @@ services:
     networks:
       - backend-network
 
+  cards:
+    build: ./ms-cards
+    container_name: cards
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/montbank
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: montpass
+    expose:
+      - '8084'
+    networks:
+      - backend-network
+
   email:
     build: ./ms-email
     container_name: email
