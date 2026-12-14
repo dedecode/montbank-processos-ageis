@@ -1,24 +1,30 @@
+
 import { useState } from 'react';
 import HomePage from './components/HomePage';
 import Login from './components/Login';
 import Register from './components/Register';
 import Profile from './components/Profile';
 import Cards from './components/Cards';
+import Transactions from './components/Transactions';
 import './css/global.css';
+
 
 function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showCards, setShowCards] = useState(false);
+  const [showTransactions, setShowTransactions] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState('');
+
 
   const handleLoginClick = () => {
     setShowLogin(true);
     setShowRegister(false);
     setShowProfile(false);
     setShowCards(false);
+    setShowTransactions(false);
   };
 
   const handleRegisterClick = () => {
@@ -26,30 +32,47 @@ function App() {
     setShowLogin(false);
     setShowProfile(false);
     setShowCards(false);
+    setShowTransactions(false);
   };
 
   const handleProfileClick = () => {
-    if (!!isLoggedIn) {
-      setShowProfile(true);
-      setShowLogin(false);
-      setShowRegister(false);
-      setShowCards(false);
-    } else {
+    if (!!isLoggedIn){
+    setShowProfile(true);
+    setShowLogin(false);
+    setShowRegister(false);
+    setShowCards(false);
+    setShowTransactions(false);
+    } else{
       closeForms();
       setShowLogin(true);
     }
   };
 
-  const handleCardsClick = () => {
-    if (!!isLoggedIn) {
+   const handleCardsClick = () => {
+    if(!!isLoggedIn){
       setShowCards(true);
-      setShowProfile(false);
-      setShowLogin(false);
-      setShowRegister(false);
-    } else {
+    setShowProfile(false);
+    setShowLogin(false);
+    setShowRegister(false);
+    setShowTransactions(false);
+    } else{
       closeForms();
       setShowLogin(true);
     }
+  };
+
+   const handleTransactionsClick = () => {
+    if(!!isLoggedIn){
+    setShowTransactions(true);
+    setShowProfile(false);
+    setShowLogin(false);
+    setShowRegister(false);
+    setShowCards(false);
+    } else{
+      closeForms();
+      setShowLogin(true);
+    }
+    
   };
 
   const closeForms = () => {
@@ -57,6 +80,7 @@ function App() {
     setShowRegister(false);
     setShowProfile(false);
     setShowCards(false);
+    setShowTransactions(false);
   };
 
   const handleLogoutClick = () => {
@@ -66,14 +90,15 @@ function App() {
     closeForms();
   };
 
+
   return (
     <div className="App">
-      <HomePage
-        onLoginClick={handleLoginClick}
+      <HomePage 
+        onLoginClick={handleLoginClick} 
         onRegisterClick={handleRegisterClick}
         onProfileClick={handleProfileClick}
         onCardsClick={handleCardsClick}
-        onTransactionsClick={handleLoginClick}
+        onTransactionsClick={handleTransactionsClick}
         onHomeClick={closeForms}
         onLogoutClick={handleLogoutClick}
         isLoggedIn={isLoggedIn}
@@ -81,7 +106,7 @@ function App() {
       />
       {showLogin && (
         <div className="modal-container">
-          <Login onClose={closeForms} setIsLoggedIn={setIsLoggedIn} setUserName={setUserName} />
+          <Login onClose={closeForms} setIsLoggedIn={setIsLoggedIn} setUserName={setUserName}/>
         </div>
       )}
       {showRegister && (
@@ -96,7 +121,12 @@ function App() {
       )}
       {showCards && (
         <div className="modal-container">
-          <Cards onClose={closeForms} />
+          <Cards  onClose={closeForms} />
+        </div>
+      )}
+      {showTransactions && (
+        <div className="modal-container">
+          <Transactions  onClose={closeForms} />
         </div>
       )}
     </div>
