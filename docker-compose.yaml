@@ -46,6 +46,25 @@ services:
     networks:
       - backend-network
 
+  transaction:
+    build: ./ms-transaction
+    container_name: transaction
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/montbank
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: montpass
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+    expose:
+      - '8083'
+    networks:
+      - backend-network
+
   cards:
     build: ./ms-cards
     container_name: cards
@@ -81,6 +100,7 @@ services:
     container_name: api-gateway
     depends_on:
       - user
+      - transaction
       - cards
     ports:
       - '8081:8081'
