@@ -1,8 +1,8 @@
-#  MontBank — Sistema Bancário Digital em Microsserviços
+# MontBank — Sistema Bancário Digital em Microsserviços
 
 Sistema bancário digital desenvolvido em arquitetura de **microsserviços orientada a eventos**, permitindo cadastro e autenticação segura com JWT, gerenciamento de perfil, criação e manutenção de cartões, realização de transações financeiras com validação assíncrona de saldo via RabbitMQ e notificações por e-mail.
 
-Este repositório evidencia a conclusão e evolução do **MontBank** — partindo de um **MVP base incompleto (`v0.1.0`)** até a **Release `v1.0.0`** — utilizando metodologia ágil (**Scrumban com Micro-Sprints diárias**, **Trunk-Based Development com Releases por Sprint** e **Desenvolvimento Assistido por IA**).
+Este repositório evidencia a conclusão e evolução do **MontBank** — partindo de um **MVP base incompleto (`v0.1.0`)** até a **Release `v1.0.0`** — utilizando metodologia ágil (**Scrum adaptado com Micro-Sprints diárias**, **Trunk-Based Development com Releases por Sprint** e **Desenvolvimento Assistido por IA**).
 
 ---
 
@@ -12,7 +12,7 @@ Este repositório evidencia a conclusão e evolução do **MontBank** — partin
 | :--- | :--- | :--- |
 | **André Luiz** | Product Owner (PO), Infra & Backend | Baseline `v0.1.0`, `ms-email`, `api-gateway`, arquitetura, QA Docker e gestão de todas as Releases (`v0.1.0` → `v1.0.0`). |
 | **Dhiego Monteiro** | Scrum Master & Backend | Acompanhamento das Sprints, requisitos, `ms-cards`, `ms-transaction` e atas das cerimônias ágeis. |
-| **Luiz Henrique** | Frontend, QA & Documentação | Telas `Profile`, `Cards`, `Transactions`, consolidação do `App.js`, prints, `README.md` e Relatório Final em PDF. |
+| **Luiz Henrique** | Frontend, QA & Documentação | Telas `Profile`, `Cards`, `Transactions`, consolidação do `App.js`, `README.md` e Relatório Final em PDF. |
 
 ---
 
@@ -61,13 +61,13 @@ Este repositório evidencia a conclusão e evolução do **MontBank** — partin
 📅 `13/12/2026`
 - Implementação do microsserviço `ms-cards` (`TB_CARDS`) com proteção JWT.
 - Implementação da tela `Cards.js` no frontend.
-- Configuração do `api-gateway` (porta `8081` + CORS) e documentação da arquitetura em `docs/arquitetura.md`.
+- Configuração do `api-gateway` (porta `8081` + CORS), documentação da arquitetura em `docs/arquitetura.md` e publicação da **Release `v0.3.0`**.
 
 ### Sprint 3 — Transações Financeiras e Integração Completa
 📅 `14/12/2026`
 - Implementação do microsserviço `ms-transaction` (`TB_TRANSACTIONS`) com checagem assíncrona de saldo via RabbitMQ.
 - Consolidação do `docker-compose.yaml` completo (8 containers) e da tela `Transactions.js` + `App.js` final.
-- Registro das atas de cerimônias, retrospectivas e governança de IA em `docs/cerimonias.md`.
+- Registro das atas de cerimônias, retrospectivas e governança de IA em `docs/cerimonias.md` e publicação da **Release `v0.4.0`**.
 
 ### Sprint 4 — QA Docker, Documentação Final e Release `v1.0.0`
 📅 `15/12/2026`
@@ -76,7 +76,7 @@ Este repositório evidencia a conclusão e evolução do **MontBank** — partin
 
 ---
 
-##  Como Executar o Projeto
+## Como Executar o Projeto
 
 ### 1. Requisitos
 - **Docker Desktop** (com Docker Compose)
